@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Boutique do Pão em Santo André. Experiência gastronômica premium: pães artesanais, almoço e confeitaria fina.">
+    <title>Boutique do Pão | Santo André</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- VARIÁVEIS PREMIUM --- */
+        :root {
+            --cor-primaria: #2C1E1A; /* Café Expresso */
+            --cor-secundaria: #C6A87C; /* Dourado */
+            --cor-fundo: #FAF9F6; /* Off-White */
+            --cor-cards: #FFFFFF;
+            --cor-titulo: #1A1A1A;
+            --cor-whatsapp: #25D366;
+            --cor-notificacao: #FF0000; /* Vermelho Vivo */
+            --gradiente-dourado: linear-gradient(135deg, #D4AF37 0%, #C5A028 100%);
+            --sombra-suave: 0 10px 30px -10px rgba(0,0,0,0.05);
+        }
+
+        /* --- RESET & BASE --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--cor-fundo);
+            color: #555;
+            line-height: 1.8;
+            background-image:  radial-gradient(#d4af37 0.5px, transparent 0.5px), radial-gradient(#d4af37 0.5px, var(--cor-fundo) 0.5px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--cor-titulo);
+            letter-spacing: -0.5px;
+        }
+
+        a { text-decoration: none; transition: 0.4s ease; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        /* --- HEADER --- */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 0.8rem 5%;
+            border-bottom: 1px solid rgba(198, 168, 124, 0.2);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.03);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--cor-secundaria);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .logo-main {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--cor-primaria);
+            text-transform: uppercase;
+        }
+
+        .logo-sub {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            color: var(--cor-secundaria);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .btn-header {
+            background: transparent;
+            color: var(--cor-primaria);
+            padding: 0.5rem 1.2rem;
+            border: 1px solid var(--cor-primaria);
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+        .btn-header:hover {
+            background-color: var(--cor-primaria);
+            color: white;
+        }
+
+        /* --- HERO --- */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1509440159596-0249088772ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            color: #fff;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            line-height: 1.3;
+        }
+        
+        .hero-content h1 span {
+            color: var(--cor-secundaria);
+            font-style: italic;
+            display: inline-block;
+            margin: 5px 0;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn-cta {
+            background: var(--gradiente-dourado);
+            color: white;
+            padding: 1rem 3rem;
+            font-size: 1rem;
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 25px rgba(198, 168, 124, 0.4);
+            display: inline-block;
+        }
+        .btn-cta:hover { transform: translateY(-3px); box-shadow: 0 15px 35px rgba(198, 168, 124, 0.6); }
+
+        .btn-secondary { color: rgba(255,255,255,0.9); border-bottom: 1px solid rgba(255,255,255,0.4); font-size: 0.9rem; margin-top: 5px; cursor: pointer;}
+        .btn-secondary:hover { color: var(--cor-secundaria); border-color: var(--cor-secundaria); }
+
+        /* --- SEÇÕES --- */
+        section { padding: 5rem 8%; }
+        
+        .section-header { text-align: center; margin-bottom: 3.5rem; }
+        .section-tag { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 3px; color: var(--cor-secundaria); display: block; margin-bottom: 5px; font-weight: 600;}
+        .section-title { font-size: 2.5rem; color: var(--cor-primaria); }
+
+        /* --- DELÍCIAS & PREÇOS --- */
+        .delicias-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card-delicia {
+            background: white;
+            box-shadow: var(--sombra-suave);
+            border-radius: 4px;
+            overflow: hidden;
+            transition: 0.4s;
+        }
+        .card-delicia:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+
+        .card-img-container { height: 250px; overflow: hidden; position: relative; }
+        .card-img-container img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s; }
+        .card-delicia:hover img { transform: scale(1.1); }
+
+        .card-content { padding: 1.5rem; text-align: center; }
+        .card-content h3 { font-size: 1.4rem; color: var(--cor-primaria); margin-bottom: 0.2rem; }
+        
+        .card-price {
+            display: block;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-style: italic;
+            color: var(--cor-secundaria);
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .card-content p { font-size: 0.9rem; margin-bottom: 1rem; }
+        
+        .btn-card { color: var(--cor-primaria); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; border-bottom: 1px solid var(--cor-secundaria); padding-bottom: 3px; }
+        .btn-card:hover { color: var(--cor-secundaria); }
+
+        /* --- BENEFÍCIOS --- */
+        .beneficios { background: white; border-bottom: 1px solid #eee; padding: 4rem 8%; }
+        .beneficios-lista { display: flex; flex-wrap: wrap; justify-content: center; gap: 3rem; text-align: center; }
+        .beneficio-item { color: var(--cor-primaria); font-family: 'Playfair Display', serif; font-size: 1.1rem; font-style: italic; display: flex; flex-direction: column; align-items: center; gap: 10px;}
+        .beneficio-item i { color: var(--cor-secundaria); font-size: 1.5rem; }
+
+        /* --- DEPOIMENTOS --- */
+        #depoimentos { background-color: #F2F0EB; position: relative; }
+        .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .testimonial-card { padding: 2rem; border-left: 2px solid var(--cor-secundaria); background: rgba(255,255,255,0.5); }
+        .user-info { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; }
+        .user-avatar { width: 45px; height: 45px; background: var(--cor-primaria); color: var(--cor-secundaria); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-family: serif; }
+        .stars { color: var(--cor-secundaria); font-size: 0.8rem; }
+        .testimonial-text { font-style: italic; font-family: 'Playfair Display', serif; font-size: 1.1rem; }
+
+        /* --- FAQ CORRIGIDO --- */
+        .faq { background-color: transparent; }
+        .faq-container { max-width: 800px; margin: 0 auto; }
+        
+        .faq-item {
+            background: white;
+            margin-bottom: 15px;
+            border: 1px solid rgba(198, 168, 124, 0.3);
+            border-radius: 8px;
+            overflow: hidden; 
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .faq-item:hover { border-color: var(--cor-secundaria); box-shadow: 0 5px 15px rgba(198, 168, 124, 0.15); }
+        
+        .faq-question {
+            padding: 1.2rem 1.5rem;
+            width: 100%;
+            text-align: left;
+            background: white;
+            border: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--cor-primaria);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            outline: none;
+        }
+        
+        .faq-question i { color: var(--cor-secundaria); transition: transform 0.3s ease; }
+        
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            background-color: #fff;
+        }
+        
+        .faq-answer p {
+            padding: 1.5rem;
+            margin: 0;
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            border-top: 1px solid #f5f5f5;
+        }
+
+        .active .faq-question i { transform: rotate(180deg); }
+
+        /* --- LOCALIZAÇÃO --- */
+        .localizacao { text-align: center; }
+        .map-wrapper { padding: 10px; background: white; box-shadow: var(--sombra-suave); display: inline-block; width: 100%; max-width: 1000px;}
+        .map-container { height: 400px; width: 100%; filter: grayscale(30%); transition: 0.5s; }
+        .map-container:hover { filter: grayscale(0); }
+
+        /* --- FOOTER --- */
+        footer { background: #1a1210; color: #999; padding: 4rem 5% 2rem; text-align: center; border-top: 4px solid var(--cor-secundaria); }
+        .footer-logo { font-family: 'Playfair Display', serif; font-size: 2rem; color: white; display: block; margin-bottom: 1rem;}
+        .payment-methods { font-size: 2rem; margin: 1.5rem 0; opacity: 0.7; color: white; display: flex; justify-content: center; gap: 15px;}
+        
+        /* --- WHATSAPP FLUTUANTE --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: var(--cor-whatsapp);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: 0.3s;
+        }
+        .whatsapp-float:hover { transform: scale(1.1); }
+        .notification-dot {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            background-color: var(--cor-notificacao);
+            color: white;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            border: 2px solid white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-5px);}
+            60% {transform: translateY(-3px);}
+        }
+
+        /* --- MEDIA QUERIES --- */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            section { padding: 4rem 5%; }
+            .logo-text { display: none; } 
+        }
+
+        /* Animação Scroll */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="logo.jpg" alt="Logo Boutique do Pão" onerror="this.style.display='none'"> 
+            <div class="logo-text">
+                <span class="logo-main">Boutique</span>
+                <span class="logo-sub">do Pão</span>
+            </div>
+        </div>
+        <a href="https://wa.me/5511999999999?text=Olá, gostaria de ver o cardápio premium!" class="btn-header" target="_blank">
+            <i class="fab fa-whatsapp"></i> Cardápio
+        </a>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content reveal">
+            <h1>
+                O Sabor Artesanal que o <br>
+                <span>Jardim Ana Maria</span> <br>
+                Merece
+            </h1>
+            
+            <p>Pães de fermentação natural, confeitaria fina e o aclamado frango de domingo. Uma experiência gastronômica completa.</p>
+            
+            <div class="cta-container">
+                <a href="https://wa.me/5511999999999?text=Olá, quero fazer um pedido!" class="btn-cta" target="_blank">
+                    Fazer Pedido
+                </a>
+                <a href="#localizacao" class="btn-secondary">Ver localização</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="beneficios">
+        <div class="beneficios-lista reveal">
+            <div class="beneficio-item"><i class="fas fa-bread-slice"></i> Fornadas Frescas</div>
+            <div class="beneficio-item"><i class="fas fa-shipping-fast"></i> Delivery Premium</div>
+            <div class="beneficio-item"><i class="fas fa-medal"></i> Alta Gastronomia</div>
+        </div>
+    </section>
+
+    <section id="delicias">
+        <div class="section-header reveal">
+            <span class="section-tag">Nosso Menu</span>
+            <h2 class="section-title">Experiências Gastronômicas</h2>
+        </div>
+        
+        <div class="delicias-grid">
+            <div class="card-delicia reveal">
+                <div class="card-img-container">
+                    <img src="image_3b81c8.jpg" alt="Pães Fresquinhos" onerror="this.src='https://images.unsplash.com/photo-1549931319-a545dcf3bc73?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
+                </div>
+                <div class="card-content">
+                    <h3>Boulangerie</h3>
+                    <span class="card-price">A partir de R$ 12,90</span>
+                    <p>Pães crocantes, baguetes de tradição francesa e a legítima doçura da padaria artesanal.</p>
+                    <a href="https://wa.me/5511999999999?text=Olá, gostaria de solicitar pães da Boulangerie." class="btn-card">SOLICITAR PÃES</a>
+                </div>
+            </div>
+
+            <div class="card-delicia reveal">
+                <div class="card-img-container">
+                    <img src="image_3b8224.jpg" alt="Confeitaria Fina" onerror="this.src='https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
+                </div>
+                <div class="card-content">
+                    <h3>Pâtisserie</h3>
+                    <span class="card-price">Doces a partir de R$ 8,50</span>
+                    <p>Bolos estruturados, tortas finas e doces que transformam qualquer café em um evento.</p>
+                    <a href="https://wa.me/5511999999999?text=Olá, gostaria de ver a vitrine de doces da Pâtisserie." class="btn-card">VER VITRINE</a>
+                </div>
+            </div>
+
+            <div class="card-delicia reveal">
+                <div class="card-img-container">
+                    <img src="image_3b8200.jpg" alt="Almoço Self-Service" onerror="this.src='https://images.unsplash.com/photo-1543353071-873f17a7a088?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
+                </div>
+                <div class="card-content">
+                    <h3>Buffet Executivo</h3>
+                    <span class="card-price">R$ 69,90 /kg</span>
+                    <p>Variedade gastronômica servida diariamente com ingredientes selecionados.</p>
+                    <a href="https://wa.me/5511999999999?text=Olá, gostaria de saber o Menu do Dia do Buffet Executivo." class="btn-card">MENU DO DIA</a>
+                </div>
+            </div>
+
+            <div class="card-delicia reveal">
+                <div class="card-img-container">
+                    <img src="image_3b8241.jpg" alt="Salgados e Frango" onerror="this.src='https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
+                </div>
+                <div class="card-content">
+                    <h3>Rôtisserie</h3>
+                    <span class="card-price">Frangos a partir de R$ 45,00</span>
+                    <p>Salgados finos e o exclusivo <strong>Frango Assado</strong> para o almoço de domingo.</p>
+                    <a href="https://wa.me/5511999999999?text=Olá, gostaria de reservar um Frango Assado ou salgados da Rôtisserie." class="btn-card">RESERVAR AGORA</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="depoimentos">
+        <div class="section-header reveal">
+            <span class="section-tag">Depoimentos</span>
+            <h2 class="section-title">A Voz dos Vizinhos</h2>
+        </div>
+        <div class="testimonials-grid reveal">
+            <div class="testimonial-card">
+                <div class="user-info">
+                    <div class="user-avatar">DS</div>
+                    <div>
+                        <strong>Daniella S.</strong>
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    </div>
+                </div>
+                <p class="testimonial-text">"Melhor padaria da região! Pães doces tradicionais, qualidade impecável e o atendimento é de primeira linha."</p>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="user-info">
+                    <div class="user-avatar">AV</div>
+                    <div>
+                        <strong>Antônio V.</strong>
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    </div>
+                </div>
+                <p class="testimonial-text">"A vitrine de confeitaria é um espetáculo e o frango de domingo é maravilhoso. Recomendo!"</p>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="user-info">
+                    <div class="user-avatar">ZV</div>
+                    <div>
+                        <strong>Zizo V.</strong>
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    </div>
+                </div>
+                <p class="testimonial-text">"Lugar sofisticado e acolhedor. O pão de lá é sem palavras, sabor inigualável."</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq">
+        <div class="section-header reveal">
+            <span class="section-tag">Ajuda</span>
+            <h2 class="section-title">Dúvidas Frequentes</h2>
+        </div>
+        <div class="faq-container reveal">
+            <div class="faq-item">
+                <button class="faq-question">Quais bairros vocês atendem? <i class="fas fa-chevron-down"></i></button>
+                <div class="faq-answer">
+                    <p>Atendemos prioritariamente o Jardim Ana Maria e regiões adjacentes de Santo André com entrega rápida para garantir o frescor.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Formas de pagamento aceitas <i class="fas fa-chevron-down"></i></button>
+                <div class="faq-answer">
+                    <p>Aceitamos todos os Cartões de Crédito e Débito, Pix e os principais Vales Refeição (Alelo, Sodexo, VR, Ticket).</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Como reservar o Frango Assado? <i class="fas fa-chevron-down"></i></button>
+                <div class="faq-answer">
+                    <p>Devido à alta demanda aos domingos, recomendamos realizar a reserva via WhatsApp até as 11h da manhã.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="localizacao" class="localizacao">
+        <div class="section-header reveal">
+            <span class="section-tag">Visite-nos</span>
+            <h2 class="section-title">Venha tomar um café</h2>
+        </div>
+        <div style="text-align: center; margin-bottom: 2rem; color: #666;">
+            <p style="font-size: 1.2rem;"><strong>R. Marco Aurélio, 665</strong> - Jardim Ana Maria, Santo André - SP</p>
+            <p>Aberto todos os dias: 06h às 22h</p>
+        </div>
+        
+        <div class="map-wrapper reveal">
+            <div class="map-container">
+                <iframe 
+                    src="https://maps.google.com/maps?q=R.+Marco+Aurélio,+665+-+Jardim+Ana+Maria,+Santo+André+-+SP&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+                </iframe>
+            </div>
+        </div>
+        
+        <br>
+        <div style="text-align: center;">
+            <a href="https://www.waze.com/ul?ll=-23.639414,-46.502986&navigate=yes" target="_blank" class="btn-card" style="font-size: 1rem; border-bottom: 2px solid var(--cor-secundaria);">
+                <i class="fas fa-location-arrow"></i> Traçar Rota no Waze
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <span class="footer-logo">Boutique do Pão</span>
+        <p>A excelência em panificação no coração de Santo André.</p>
+        
+        <div class="payment-methods">
+            <i class="fab fa-cc-visa"></i>
+            <i class="fab fa-cc-mastercard"></i>
+            <i class="fas fa-qrcode"></i> 
+        </div>
+        
+        <div class="social-links">
+            <a href="#" style="color:#aaa; margin:0 15px; font-size:1.2rem;"><i class="fab fa-instagram"></i></a>
+            <a href="#" style="color:#aaa; margin:0 15px; font-size:1.2rem;"><i class="fab fa-facebook"></i></a>
+        </div>
+        <p style="margin-top: 2rem; font-size: 0.8rem; opacity: 0.5;">© 2026 Boutique do Pão. Todos os direitos reservados.</p>
+    </footer>
+
+    <a href="https://wa.me/5511999999999?text=Olá, vi o site e quero fazer um pedido!" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+        <div class="notification-dot">1</div>
+    </a>
+
+    <script>
+        // Lógica do FAQ (Corrigida e Perfeita)
+        const faqQuestions = document.querySelectorAll('.faq-question');
+
+        faqQuestions.forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                const answer = item.querySelector('.faq-answer');
+                
+                // Verifica se já está ativo
+                const isActive = item.classList.contains('active');
+                
+                // Fecha todos os outros itens
+                document.querySelectorAll('.faq-item').forEach(otherItem => {
+                    otherItem.classList.remove('active');
+                    otherItem.querySelector('.faq-answer').style.maxHeight = null;
+                });
+
+                // Alterna o estado do item atual
+                if (!isActive) {
+                    item.classList.add('active');
+                    // Define a altura exata do conteúdo
+                    answer.style.maxHeight = answer.scrollHeight + "px";
+                } else {
+                    item.classList.remove('active');
+                    answer.style.maxHeight = null;
+                }
+            });
+        });
+
+        // Scroll Reveal
+        window.addEventListener('scroll', reveal);
+        function reveal() {
+            var reveals = document.querySelectorAll('.reveal');
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        reveal(); // Inicia ao carregar
+    </script>
+</body>
+</html>
